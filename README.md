@@ -2,6 +2,19 @@
 
 **Reconstructed SPY exercise with synthetic prices.** I wanted to see what happens between a large price move and the first opportunity to reduce the position.
 
+## Two lines that determine the timing
+
+```python
+history = returns[t - LOOKBACK - 1 : t - 1]
+risk = volatility(history)
+```
+
+Python excludes the right endpoint. The last observation is therefore at t−2. In [test_lag](test_run.py), I insert a 20% fall at t−1. The weight for t stays unchanged and the following weight falls.
+
+Read [strategy.py](strategy.py) for the weights and turnover, [prices.py](prices.py) for the fictional series and [run.py](run.py) for the three comparisons. The [plotting code](charts.py) runs after the calculations.
+
+## Results
+
 ![Equity exposure, realised risk and drawdown](path.png)
 
 The first jump in volatility catches the strategy close to fully invested. It then cuts exposure. On this path the fixed 60% allocation has a smaller drawdown, even though its overall volatility is higher.
