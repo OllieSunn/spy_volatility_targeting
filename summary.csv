@@ -1,0 +1,4 @@
+source,strategy,days,annual_vol,max_drawdown,end_value
+Synthetic prices from prices.py  /  seed 27,Full exposure,598,0.19147860331538696,-0.107969930617547,136.5314038580913
+Synthetic prices from prices.py  /  seed 27,Fixed 60%,598,0.11488604563561643,-0.06535148883823638,121.73101609558658
+Synthetic prices from prices.py  /  seed 27,10% target,598,0.10368211598458199,-0.08348994522631381,116.0795261388459
